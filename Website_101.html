@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <style>
+    .tumpuk-gambar {
+      position: relative;
+      width: 100%;
+      height: 300px; /* Wajib ada tinggi agar gambar muncul */
+    }
+
+    .tumpuk-gambar img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto; /* Membuat gambar rata tengah */
+      height: 100%;
+      object-fit: contain; /* Agar gambar tidak terpotong */
+    }
+
+    .gambar-atas {
+      opacity: 1;
+      z-index: 2; /* Memastikan jangkar berada di atas kemudi */
+    }
+
+    .putar-terus {
+      /* Nama animasi | durasi | kecepatan konstan | berulang terus */
+      animation: rotasi 7s linear infinite;
+    }
+
+    @keyframes rotasi {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .putar-setengah {
+      animation: rotasibulan 5s ease-in-out infinite;
+    }
+    @keyframes rotasibulan {
+      0% {
+        transform: rotate(350deg);
+      }
+      50% {
+        transform: rotate(370deg);
+      }
+      100% {
+        transform: rotate(350deg);
+      }
+    }
+
+    .gambar-sambutan {
+      position: relative;
+      display: inline-block;
+    }
+
+    .gambar-sambutan img {
+      top: 240px;
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .teks-sambutan {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #3b2f2f;
+      background-color: rgba(0, 0, 0, 0);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-family: Georgia;
+      text-align: center;
+    }
+
+    .kertas {
+      position: relative;
+      display: block;
+    }
+
+    .kertas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tentang-saya {
+      position: absolute;
+      text-align: center;
+      font-weight: bold;
+      font-family: Georgia;
+      color: #4d2a08;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+    
+    body {
+      background-image:url("rantai.png"), url("dinding2.png");
+      background-repeat: repeat, repeat;
+      background-position: 1300%;
+      background-size: 400px auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    footer {
+      position: relative;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      text-align: center;
+      padding: 15px 0;
+      opacity: 0.8;
+    }
+
+    footer a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="tumpuk-gambar">
+    <img src="papan_nama.png" alt="papan_nama" style="max-width: 100%;">
+    <img src="jangkar.png" alt="jangkar" style="max-width: 30%;" class="gambar-atas putar-setengah">
+    <img src="kemudi.png" alt="kemudi" style="max-width: 36%;" class="putar-terus">
+  </div>
+  <div class="gambar-sambutan">
+    <img src="kertas_nama.png" alt="kertas_nama">
+    <div class="teks-sambutan">HALO, PARA PENGUNJUNG!</div>
+  </div>
+  <br><br><br>
+  <div class="kertas">
+    <img src="kertas_atas.png" alt="">
+    <img src="kertas_tengah.png" alt="">
+    <img src="kertas_tengah.png" alt="">
+    <img src="kertas_tengah.png" alt="">
+    <img src="kertas_tengah.png" alt="">
+    <img src="kertas_bawah.png" alt="">
+    <div class="tentang-saya">
+      <h3 style="margin-bottom: 20px;">Tentang Saya</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis aute iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. </p>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2026 Nama Situs | <a href="#kontak">Kontak</a></p>
+  </footer>
+</body>
+</html>
